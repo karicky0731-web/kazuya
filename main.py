@@ -8,18 +8,26 @@ from pathlib import Path
 
 
 def main() -> int:
-    app_path = Path(__file__).with_name("app.py")
+    application_directory = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
+    app_path = application_directory / "app.py"
+    arguments = [
+        "streamlit",
+        "run",
+        str(app_path),
+        "--server.address=127.0.0.1",
+        "--browser.gatherUsageStats=false",
+    ]
+
+    if getattr(sys, "frozen", False):
+        from streamlit.web import cli as streamlit_cli
+
+        sys.argv = arguments
+        streamlit_cli.main()
+        return 0
+
     return subprocess.call(
-        [
-            sys.executable,
-            "-m",
-            "streamlit",
-            "run",
-            str(app_path),
-            "--server.address=127.0.0.1",
-            "--browser.gatherUsageStats=false",
-        ],
-        cwd=app_path.parent,
+        [sys.executable, "-m", *arguments],
+        cwd=application_directory,
     )
 
 
