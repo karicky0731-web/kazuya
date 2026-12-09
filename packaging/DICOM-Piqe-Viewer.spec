@@ -9,7 +9,7 @@ datas = [
     (str(project_root / ".streamlit" / "config.toml"), ".streamlit"),
 ]
 binaries = []
-hiddenimports = ["streamlit.web.cli"]
+hiddenimports = ["streamlit.web.cli", "dicom_piqe"]
 
 for package in [
     "streamlit",
