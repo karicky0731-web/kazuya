@@ -4,7 +4,7 @@ QUICK START
 1. Extract this ZIP to a folder you can write to.
 2. Open the "DICOM PIQE Viewer" folder.
 3. Double-click "DICOM PIQE Viewer.exe".
-4. Your browser opens at http://127.0.0.1:8501.
+4. Your browser opens at the local address shown by the app. The app selects an available port.
 5. Select a .dcm or .dicom file and calculate its PIQE score.
 
 The application bundles Python and its dependencies. You do not need to install Python.
