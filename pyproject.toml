@@ -1,11 +1,26 @@
 [project]
-name = "python-starter"
+name = "dicom-piqe-viewer"
 version = "0.1.0"
-description = "A minimal Python project starter."
+description = "Local DICOM image viewer and PIQE quality analysis app."
 readme = "README.md"
-requires-python = ">=3.12"
-dependencies = []
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.1",
+    "opencv-python>=4.10",
+    "pydicom>=3.0.2,<4",
+    "pypiqe==1.2",
+    "streamlit>=1.68,<2",
+]
+
+[project.optional-dependencies]
+compressed = [
+    "python-gdcm>=3.0",
+    "pylibjpeg>=2.0",
+    "pylibjpeg-libjpeg>=2.1",
+    "pylibjpeg-openjpeg>=2.4",
+    "pylibjpeg-rle>=2.0",
+]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
