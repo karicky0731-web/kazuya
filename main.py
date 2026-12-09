@@ -19,6 +19,7 @@ def main() -> int:
         "run",
         str(app_path),
         "--server.address=127.0.0.1",
+        "--global.developmentMode=false",
         f"--server.port={port}",
         "--browser.serverAddress=127.0.0.1",
         f"--browser.serverPort={port}",
