@@ -1,40 +1,38 @@
-# Python Starter
+# DICOM PIQE Viewer
 
-A small Python 3.14 project ready to open in VS Code or another editor. This workspace has a local Python runtime and a project virtual environment under `.python/` and `.venv/`; both are excluded from Git.
+ローカルPCでDICOM画像を表示し、選択したフレームのPIQEスコアと領域マスクを確認するStreamlitアプリです。
 
-## Requirements
+## 起動
 
-- Python 3.14 for a fresh setup
-- Git (to clone and sync the GitHub repository)
-
-## Create the virtual environment
-
-The current workspace already has `.venv` prepared. On a new machine, install Python 3.14 from [python.org](https://www.python.org/downloads/windows/) and run in PowerShell from this folder:
+この作業環境ではPython 3.14.10と依存パッケージを `.venv` に準備済みです。PowerShellでこのフォルダーを開いて起動します。
 
 ```powershell
-py -3.14 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-```
-
-If PowerShell blocks activation, run the environment's Python directly:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe main.py
 ```
 
-## Run
+別のPCにクローンした場合は、Python 3.14を用意してから次を実行します。
 
 ```powershell
-python main.py
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[compressed]"
+.\.venv\Scripts\python.exe main.py
 ```
 
-## GitHub
+ブラウザーで `http://127.0.0.1:8501` を開きます。アプリはローカルPCからのみアクセス可能です。DICOMファイルはメモリ上で処理し、アプリから外部へ送信・保存しません。
 
-This project is hosted at [github.com/karicky0731-web/kazuya](https://github.com/karicky0731-web/kazuya). Clone it with:
+## 操作
 
-```powershell
-git clone https://github.com/karicky0731-web/kazuya.git
-cd kazuya
-```
+1. `.dcm` または `.dicom` ファイルを選択します。
+2. マルチフレーム画像では解析するフレームを選びます。
+3. DICOMのVOI LUT / Window、1–99パーセンタイル自動ウィンドウ、またはフルレンジを選びます。
+4. **PIQEを計算**を押します。
+
+結果にはPIQEスコア、入力表示画像、空間活性・アーティファクト・ノイズのマスク、CSV出力が含まれます。患者氏名やIDは画面・CSVに表示しません。
+
+## PIQEスコアについて
+
+PIQEは参照画像なしで画像の知覚品質を評価する指標です。スコアは0〜100で、低いほど知覚上の画質が良いことを示します。数値は表示変換やウィンドウ設定によって変わります。
+
+この指標は一般画像の知覚品質を対象とし、臨床診断、病変検出、撮影装置の合否判定のための検証済み基準ではありません。医療上の判断には使用しないでください。
+
+PIQEは [pypiqe](https://pypi.org/project/pypiqe/) を使用し、DICOMの画素データとVOI変換は [pydicom](https://pydicom.github.io/pydicom/stable/) を使用します。
