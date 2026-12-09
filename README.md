@@ -18,7 +18,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-ブラウザーで `http://127.0.0.1:8501` を開きます。アプリはローカルPCからのみアクセス可能です。DICOMファイルはメモリ上で処理し、アプリから外部へ送信・保存しません。
+ブラウザーで `http://127.0.0.1:PORT` を開きます。アプリはローカルPCからのみアクセス可能です。DICOMファイルはメモリ上で処理し、アプリから外部へ送信・保存しません。
 
 ## 操作
 
@@ -46,7 +46,7 @@ python -m pip install -e ".[compressed]" pyinstaller
 python packaging\build_windows.py
 ```
 
-配布するのは `dist\DICOM-Piqe-Viewer-Windows-x64.zip` です。受け取った人はZIPを展開し、`DICOM PIQE Viewer\DICOM PIQE Viewer.exe` を起動します。初回起動時にブラウザーで `http://127.0.0.1:8501` が開きます。
+配布するのは `dist\DICOM-Piqe-Viewer-Windows-x64.zip` です。受け取った人はZIPを展開し、`DICOM PIQE Viewer\DICOM PIQE Viewer.exe` を起動します。初回起動時にブラウザーで `http://127.0.0.1:PORT` が開きます。
 
 このビルド手順はWindows x64用です。macOSやLinux用の実行ファイルは各OS上で別途ビルドする必要があります。
 
