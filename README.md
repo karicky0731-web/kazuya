@@ -36,3 +36,20 @@ PIQEは参照画像なしで画像の知覚品質を評価する指標です。�
 この指標は一般画像の知覚品質を対象とし、臨床診断、病変検出、撮影装置の合否判定のための検証済み基準ではありません。医療上の判断には使用しないでください。
 
 PIQEは [pypiqe](https://pypi.org/project/pypiqe/) を使用し、DICOMの画素データとVOI変換は [pydicom](https://pydicom.github.io/pydicom/stable/) を使用します。
+
+## Windows向けポータブル版の作成
+
+Windows x64上で次を実行すると、Pythonの事前インストールが不要な配布ZIPを `dist/` に作成します。
+
+```powershell
+python -m pip install -e ".[compressed]" pyinstaller
+python packaging\build_windows.py
+```
+
+配布するのは `dist\DICOM-Piqe-Viewer-Windows-x64.zip` です。受け取った人はZIPを展開し、`DICOM PIQE Viewer\DICOM PIQE Viewer.exe` を起動します。初回起動時にブラウザーで `http://127.0.0.1:8501` が開きます。
+
+このビルド手順はWindows x64用です。macOSやLinux用の実行ファイルは各OS上で別途ビルドする必要があります。
+
+## License
+
+This project is distributed under the [MIT License](LICENSE).
